@@ -1,0 +1,82 @@
+{
+  "name": "git-branch-theme-rust",
+  "displayName": "Git Branch Theme (Rust)",
+  "publisher": "local",
+  "version": "0.1.0",
+  "description": "Re-implementation of git-branch-theme using Rust (WASM) for core logic and TypeScript for VS Code integration.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "theme",
+    "branch",
+    "wasm",
+    "rust"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "*"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Git Branch Theme (Rust)",
+      "properties": {
+        "gitBranchTheme.rules": {
+          "type": "array",
+          "description": "Gitブランチ名にマッチしたときに適用する色のルール一覧。",
+          "default": [],
+          "items": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "ブランチ名に対する正規表現パターン。"
+              },
+              "color": {
+                "type": "string",
+                "description": "16進カラーコード (例: #ff0000)。"
+              }
+            },
+            "required": [
+              "pattern",
+              "color"
+            ]
+          }
+        },
+        "gitBranchTheme.applyStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "マッチした色をステータスバー背景に適用するかどうか。"
+        },
+        "gitBranchTheme.applyDebugStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "デバッグ中のステータスバー背景にも色を適用するかどうか。"
+        },
+        "gitBranchTheme.applyNoFolderStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "ワークスペースを開いていない状態のステータスバー背景にも色を適用するかどうか。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "lint": "echo \"lint not configured\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3",
+    "vsce": "^2.15.0"
+  }
+}
